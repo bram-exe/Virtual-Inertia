@@ -40,7 +40,7 @@ REGCV1_GAINS = dict(
     KiIq = 0.1,
 )
 
-def build(out='9bus_sim.xlsx', **overrides):
+def build(out='Jasmine_work/9bus_sim_jas.xlsx', **overrides):
     p = {**DEFAULTS, **overrides}
     ss = andes.load(andes.get_case('wscc9/wscc9.xlsx'), setup=False, no_output=True)
 
@@ -118,12 +118,14 @@ def build(out='9bus_sim.xlsx', **overrides):
                       q0=p['dc_Q']))
 
 
-    #-------------------------Bus Frequency-----------------------
+    #-------------------------Bus Frequency-------------------------
     # Add BusFreq to each bus
     for bus in ss.Bus.idx.v:
         ss.add('BusFreq', bus=bus)
 
     ss.setup()
+
+
     andes.io.xlsx.write(ss, out, overwrite=True)
     return out
 
